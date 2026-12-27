@@ -1,4 +1,4 @@
-
+#!/bin/bash
 set -euo pipefail
 
 WS_REPO="https://github.com/SUASecLab/websockify"
@@ -26,14 +26,15 @@ fi
 echo "[run] Installing dependencies..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y qemu-kvm qemu-utils libvirt-daemon-system libvirt-clients \
+# qemu-system-x86 (not qemu-kvm) is the correct package on Debian 13
+apt-get install -y qemu-system-x86 qemu-utils libvirt-daemon-system libvirt-clients \
   virtinst git curl unzip golang-go docker.io
-# packer (HashiCorp apt repo)
+# packer: install the official binary directly (not in Debian's repos)
 if ! command -v packer >/dev/null 2>&1; then
-  curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg
-  echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" \
-    > /etc/apt/sources.list.d/hashicorp.list
-  apt-get update && apt-get install -y packer
+  PACKER_VER=1.11.2
+  curl -fsSL "https://releases.hashicorp.com/packer/${PACKER_VER}/packer_${PACKER_VER}_linux_amd64.zip" -o /tmp/packer.zip
+  unzip -o /tmp/packer.zip -d /usr/local/bin/
+  chmod +x /usr/local/bin/packer
 fi
 systemctl enable --now libvirtd
 
