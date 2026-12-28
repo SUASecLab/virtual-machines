@@ -6,15 +6,19 @@ packer {
     }
   }
 }
+
+
 variable "ssh_pswd" {
   type    = string
   default = "vagrant"
 }
 
+
 variable "output_directory" {
   type    = string
   default = "build-suasploitable-examserver"
 }
+
 
 source "qemu" "suasploitable-examserver" {
   iso_url          = "https://cdimage.debian.org/mirror/cdimage/archive/12.14.0/amd64/iso-cd/debian-12.14.0-amd64-netinst.iso"
@@ -48,6 +52,7 @@ source "qemu" "suasploitable-examserver" {
   "<enter><wait>"]
 }
 
+
 build {
   sources = ["source.qemu.suasploitable-examserver"]
 
@@ -55,6 +60,7 @@ build {
     execute_command = "echo 'packer' | sudo -S env {{ .Vars }} {{ .Path }}"
     inline = ["hostnamectl set-hostname examserver.suaseclab.de"]
   }
+
 
   provisioner "shell" {
     execute_command = "echo 'packer' | sudo -S env {{ .Vars }} {{ .Path }}"
@@ -64,6 +70,7 @@ build {
 
     ]
   }
+
 
   provisioner "file" {
     source      = "/tmp/flags.txt"
