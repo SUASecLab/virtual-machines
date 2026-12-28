@@ -38,7 +38,7 @@ source "qemu" "kali" {
     "<down><tab>",
     "preseed/url=http://{{ .HTTPIP }}:{{ .HTTPPort }}/kali-preseed.cfg ",
     "language=en locale=de_DE.UTF-8 ",
-    "country=DE keymap=de ",
+    "country=DE keymap=us ",
     "hostname=laboratory domain=example.com ",
   "<enter><wait>"]
 }
