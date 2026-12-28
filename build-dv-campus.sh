@@ -106,6 +106,16 @@ EOF
   echo "[+] Network ${NET_NAME} (${NET_ADDR}.0/24) created."
 fi
 
+# libvirt runs qemu as an unprivileged user by default, which cannot read the
+# overlay disks when the repo is checked out under /root (mode 700). Run qemu as
+# root so the VM consoles come up regardless of where the repo lives.
+if ! sudo grep -q '^user = "root"' /etc/libvirt/qemu.conf 2>/dev/null; then
+  echo 'user = "root"'  | sudo tee -a /etc/libvirt/qemu.conf >/dev/null
+  echo 'group = "root"' | sudo tee -a /etc/libvirt/qemu.conf >/dev/null
+  sudo systemctl restart libvirtd
+  echo "[+] libvirt configured to run qemu as root."
+fi
+
 # ---- 4. launch each VM with a VNC console -------------------------
 for row in "${VMS[@]}"; do
   IFS='|' read -r label pkr outdir qcow2 vnc mem vcpu <<< "$row"
@@ -115,6 +125,18 @@ for row in "${VMS[@]}"; do
   # fresh overlay each run so the base image stays clean
   rm -f "$disk"
   qemu-img create -f qcow2 -F qcow2 -b "$(realpath "${outdir}/${qcow2}")" "$disk" >/dev/null
+
+  # Kali mounts a 9p share tagged "share" (see scripts/fs_share.sh); provide it
+  # only for the Kali box. Other VMs don't use it.
+  share_xml=""
+  if [[ "$label" == "kali" ]]; then
+    share_dir="${OUT_DIR}/share"
+    mkdir -p "$share_dir"
+    share_xml="    <filesystem type=\"mount\" accessmode=\"mapped\">
+      <source dir=\"$(realpath "$share_dir")\"/>
+      <target dir=\"share\"/>
+    </filesystem>"
+  fi
 
   cat > "${OUT_DIR}/${label}.xml" <<EOF
 <domain type="kvm">
@@ -139,6 +161,7 @@ for row in "${VMS[@]}"; do
     </interface>
     <graphics type="vnc" port="${vnc}" autoport="no" listen="0.0.0.0" passwd="${VNC_PASS}"/>
     <video><model type="qxl"/></video>
+${share_xml}
     <serial type="pty"><target port="0"/></serial>
     <console type="pty"><target type="serial" port="0"/></console>
   </devices>

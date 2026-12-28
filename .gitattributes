@@ -1,0 +1,5 @@
+# Shell scripts and preseeds run on Linux — always check them out with LF
+# endings, even on Windows, so they never break with CRLF.
+*.sh   text eol=lf
+*.cfg  text eol=lf
+*.pkr.hcl text eol=lf

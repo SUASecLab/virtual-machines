@@ -12,8 +12,8 @@ variable "output_directory" {
 # https://github.com/multani/packer-qemu-debian/tree/master
 
 source "qemu" "opensis" {
-  iso_url          = "https://cdimage.debian.org/cdimage/release/13.8.0/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso"
-  iso_checksum     = "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+  iso_url          = "https://cdimage.debian.org/mirror/cdimage/archive/12.14.0/amd64/iso-cd/debian-12.14.0-amd64-netinst.iso"
+  iso_checksum     = "adfcbb50782af99d457467f9b38c9e0fb3b1b6e211e0202f099aa58874b3f923"
   output_directory = "${var.output_directory}"
   shutdown_command = "echo '${var.ssh_password}'  | sudo -S /sbin/shutdown -hP now"
   disk_size        = "40G"
@@ -38,7 +38,7 @@ source "qemu" "opensis" {
     "<down><tab>",
     "preseed/url=http://{{ .HTTPIP }}:{{ .HTTPPort }}/opensis-preseed.cfg ",
     "language=en locale=de_DE.UTF-8 ",
-    "country=DE keymap=de ",
+    "country=DE keymap=us ",
     "hostname=debian domain=example.com ",
   "<enter><wait>"]
 }
