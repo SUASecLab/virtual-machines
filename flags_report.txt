@@ -1,8 +1,8 @@
 SUASecLab - Capture the Flag Report
 
-Environment: Kali Linux 
+Environment: Kali Linux via WorkAdventure
 
-BASH CTF 
+BASH CTF (15/15 completed)
 
 1. egFE2W5R - Read the hidden file using cat .hidden_flag.
 2. Edm3jiDz - Read the flag stored inside flags.tar.gz.
@@ -35,4 +35,4 @@ CONCLUSION
 
 Completed the Bash CTF and gained practical experience
 with Linux commands, file handling, encoding, checksums,
-service identification and network traffic analysis.
+service identification and network traffic analysis..
