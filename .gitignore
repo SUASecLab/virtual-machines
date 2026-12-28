@@ -22,3 +22,5 @@ files/pushExam.sh
 # Generated certificates for CA and servers
 files/ca/suaseclab.de.*
 files/ca/suasploitable_ca.*
+prototype/keycloak-import/
+prototype/answer-key.json

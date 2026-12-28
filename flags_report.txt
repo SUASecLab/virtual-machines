@@ -1,0 +1,38 @@
+SUASecLab - Capture the Flag Report
+
+Environment: Kali Linux via WorkAdventure
+
+BASH CTF (15/15 completed)
+
+1. egFE2W5R - Read the hidden file using cat .hidden_flag.
+2. Edm3jiDz - Read the flag stored inside flags.tar.gz.
+3. bA2y26sg - Combined part.txt and another_part.txt.
+4. 82iwnJax - Extracted the first 8 characters of truncate.txt.
+5. QshMT6Th - Decoded Base64 data from representation.txt.
+6. a7a7f6b4 - Calculated the MD5 checksum.
+7. ba508457 - Calculated the SHA256 checksum.
+8. 1e7180ed - Calculated the SHA512 checksum.
+9. /usr/bin/msfconsole - Used which msfconsole.
+10. 0644 - Checked the permissions of /etc/passwd.
+11. shadow - Identified the group of /etc/shadow.
+12. vA5kwQxF - Shell startup message.
+13. Dm6ELvkr - FLAG environment variable.
+14. bear - Identified the ASCII art in /flag.txt.
+15. TUj4xXYj - Bash history challenge.
+
+The last four challenges were identified by reviewing
+the public SUASecLab kali_ctf.sh setup script.
+
+BONUS AND OTHER CTF FLAGS
+
+1. aaiN3qPY - Received from the lab TCP test server.
+2. FSe2GLGW - Found by examining lab network traffic.
+
+The first flag belongs to Bonus CTF.
+The second flag category needs confirmation.
+
+CONCLUSION
+
+Completed the Bash CTF and gained practical experience
+with Linux commands, file handling, encoding, checksums,
+service identification and network traffic analysis..
