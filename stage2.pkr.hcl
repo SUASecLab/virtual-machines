@@ -9,8 +9,8 @@ variable "output_directory" {
 }
 
 source "qemu" "stage2-privesc" {
-  iso_url          = "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso"
-  iso_checksum     = "sha256:3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+  iso_url          = "https://cdimage.debian.org/mirror/cdimage/archive/12.14.0/amd64/iso-cd/debian-12.14.0-amd64-netinst.iso"
+  iso_checksum     = "sha256:adfcbb50782af99d457467f9b38c9e0fb3b1b6e211e0202f099aa58874b3f923"
   output_directory = "${var.output_directory}"
   shutdown_command = "echo '${var.ssh_password}' | sudo -S /sbin/shutdown -hP now"
   disk_size        = "25G"
@@ -35,7 +35,7 @@ source "qemu" "stage2-privesc" {
     "<down><tab>",
     "preseed/url=http://{{ .HTTPIP }}:{{ .HTTPPort }}/preseed.cfg ",
     "language=en locale=en_US.UTF-8 ",
-    "country=US keymap=de ",
+    "country=US keymap=us ",
     "hostname=stage2-privesc domain=dv-campus.local ",
     "<enter><wait>"
   ]
